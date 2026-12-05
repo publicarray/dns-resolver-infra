@@ -1,4 +1,4 @@
-FROM alpine:3.24 AS build
+FROM alpine:3.25 AS build
 LABEL org.opencontainers.image.source="https://github.com/publicarray/dns-resolver-infra"
 ENV REVISION=9
 SHELL ["/bin/ash", "-o", "pipefail", "-c"]
@@ -55,7 +55,7 @@ RUN set -x && \
     ls /usr/local/lib/
 
 #------------------------------------------------------------------------------#
-FROM alpine:3.24
+FROM alpine:3.25
 LABEL org.opencontainers.image.source="https://github.com/publicarray/dns-resolver-infra"
 
 # NB: no apk 'ngtcp2' (that's the GnuTLS build); the OpenSSL-backed libs are copied from the build stage below

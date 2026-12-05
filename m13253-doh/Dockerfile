@@ -5,7 +5,7 @@ LABEL description="High performance DNS over HTTPS server in golang. https://git
 ENV REVISION=2
 
 ENV DOH_BUILD_DEPS="git make"
-ENV COMMIT=a2370603ea078c12fe65e898546deb5f92efbbbf
+ENV COMMIT=58eb38484a8bb329c153ccd862cdef89904816b1
 RUN apk add --no-cache $DOH_BUILD_DEPS
 
 RUN set -x && \
@@ -17,7 +17,7 @@ RUN set -x && \
     make && \
     make install
 #------------------------------------------------------------------------------#
-FROM alpine:3.24
+FROM alpine:3.25
 LABEL org.opencontainers.image.source=https://github.com/publicarray/dns-resolver-infra
 
 ENV DOH_RUN_DEPS="curl"

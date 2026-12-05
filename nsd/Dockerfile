@@ -1,4 +1,4 @@
-FROM alpine:3.24 AS build
+FROM alpine:3.25 AS build
 LABEL org.opencontainers.image.source="https://github.com/publicarray/dns-resolver-infra"
 LABEL maintainer="publicarray"
 LABEL description="NSD is an authoritative only, high performance, simple and open source name server. https://www.nlnetlabs.nl/projects/nsd/"
@@ -39,7 +39,7 @@ RUN set -x && \
     make -j"$(nproc)" install
 
 #------------------------------------------------------------------------------#
-FROM alpine:3.24
+FROM alpine:3.25
 LABEL org.opencontainers.image.source="https://github.com/publicarray/dns-resolver-infra"
 
 ENV NSD_RUN_DEPS="openssl libevent shadow drill protobuf-c fstrm"
